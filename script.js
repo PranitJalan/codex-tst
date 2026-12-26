@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector)
-const ink = '#191917', orange = '#ff672d', cream = '#fff8df'
+const ink = '#0a1938', orange = '#428aff', cream = '#f4faff'
 function theme(dark){
   document.documentElement.classList.toggle('dark', dark)
   $('#theme').setAttribute('aria-pressed',dark)
@@ -13,7 +13,7 @@ $('#theme').onclick = () => {
 
 function desktop(){
   const c = $('#hero').getContext('2d')
-  const gray = '#bab6a6', light = '#e8e4d4'
+  const gray = '#8ba7d4', light = '#d4e6ff'
   function rect(x,y,w,h,color=ink){
     c.fillStyle=color
     c.fillRect(x,y,w,h)
@@ -34,7 +34,7 @@ function desktop(){
   box(31,30,41,29,ink)
   rect(35,33,33,23,orange)
   rect(34,35,35,19,orange)
-  for(let y=35;y<55;y+=3) rect(35,y,33,1,'#ff8746')
+  for(let y=35;y<55;y+=3) rect(35,y,33,1,'#70aaff')
   rect(44,39,3,6);rect(56,39,3,6)
   rect(44,48,3,2);rect(56,48,3,2);rect(47,50,9,2)
   rect(32,62,4,4,orange);rect(55,63,16,2)
@@ -78,7 +78,7 @@ for(let j=0;j<13;j++){
   rings.stroke()
 }
 const alien=$('#alien').getContext('2d')
-alien.fillStyle='#bba6fa'
+alien.fillStyle='#a4c7ff'
 alien.fillRect(0,0,600,340)
 alien.fillStyle=ink
 ;['00100000100','00010001000','00111111100','01111111110','11100100111','11111111111','10111111101','10010001001','00100000100'].forEach((row,y)=>{
@@ -90,13 +90,13 @@ for(const [x,y] of [[90,100],[480,200],[440,50],[116,248]]){
 }
 function terrain(canvas,phase){
   const c=canvas.getContext('2d')
-  c.fillStyle='#a0dbc7'
+  c.fillStyle='#b9ebff'
   c.fillRect(0,0,600,340)
   c.fillStyle=cream
   c.beginPath()
   c.arc(360+80*Math.sin(phase),132,76,0,2*Math.PI)
   c.fill()
-  ;['#5aab95','#307969','#163f38',ink].forEach((color,n)=>{
+  ;['#629fe3','#336ac2','#19458d',ink].forEach((color,n)=>{
     c.fillStyle=color
     for(let x=0;x<600;x+=5){
       const t=x/64+n*2+phase
@@ -107,7 +107,7 @@ function terrain(canvas,phase){
 }
 terrain($('#hills'),0)
 const cards=document.querySelectorAll('.card')
-const filters=document.querySelectorAll('.filters button')
+const filters=document.querySelectorAll('#play .filters button')
 filters.forEach((button,i)=>button.onclick=()=>{
   filters.forEach(item=>item.setAttribute('aria-pressed',item===button))
   cards.forEach(card=>card.hidden=i!==0 && card.dataset.category!==button.textContent)
@@ -162,3 +162,63 @@ $('#save').onclick=()=>save(pad,'pixel-art')
 terrain(scene,0)
 $('#generate').onclick=()=>terrain(scene,Math.random()*100)
 $('#download').onclick=()=>save(scene,'terrain')
+
+// Keep profile text and project metadata tied to public GitHub data.
+const account = 'PranitJalan'
+async function github(path) {
+  const response = await fetch('https://api.github.com/users/' + account + path, {
+    credentials: 'omit', signal: AbortSignal.timeout(8000)
+  })
+  if (!response.ok) throw new Error('GitHub ' + response.status)
+  return response.json()
+}
+
+function element(tag, text) {
+  const node = document.createElement(tag)
+  node.textContent = text
+  return node
+}
+
+function showProjects(data) {
+  const repos = data.filter(repo => !repo.fork && !repo.archived && !repo.private &&
+    repo.name.toLowerCase() !== account.toLowerCase())
+  if (!repos.length) return
+  const languages = [...new Set(repos.map(repo => repo.language).filter(Boolean))]
+  const controls = $('#languages')
+  function render(language) {
+    const list = repos.filter(repo => !language || repo.language === language)
+    const rows = list.slice(0, 6).map(repo => {
+      const row = document.createElement('a')
+      row.href = 'https://github.com/' + account + '/' + encodeURIComponent(repo.name)
+      row.append(element('strong', repo.name))
+      const description = repo.description || (repo.name === 'codex-tst' ? 'This portfolio and its browser demos' : '')
+      if (description) row.append(element('small', description))
+      const details = [repo.language, ...(repo.topics || []).slice(0, 3)].filter(Boolean)
+      if (details.length) {
+        const tags = element('div', details.join(' / '))
+        tags.className = 'tags'
+        row.append(tags)
+      }
+      return row
+    })
+    $('#repos').replaceChildren(...rows)
+    for (const button of controls.children) {
+      button.setAttribute('aria-pressed', button.textContent === (language || 'All'))
+    }
+  }
+  if (languages.length > 1) {
+    for (const language of [null, ...languages]) {
+      const button = element('button', language || 'All')
+      button.onclick = () => render(language)
+      controls.append(button)
+    }
+  }
+  render(null)
+}
+
+// The static introduction and local project remain usable offline.
+github('').then(profile => {
+  if (profile.bio?.trim()) $('#bio').textContent = profile.bio
+}).catch(() => {})
+github('/repos?type=owner&sort=pushed&direction=desc&per_page=100')
+  .then(showProjects).catch(() => {})

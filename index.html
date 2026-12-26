@@ -4,28 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pranit Jalan — Portfolio</title>
-<meta name="description" content="Personal portfolio of Pranit Jalan. Explore interactive web projects, tools and creative experiments.">
+<meta name="description" content="Personal portfolio of Pranit Jalan. Browse public GitHub repositories and try interactive web demos.">
 <link rel="stylesheet" href="style.css">
 <script defer src="script.js"></script>
 </head>
 <body id="top">
 <header><nav class="wrap">
 <a class="brand" href="#top" aria-label="Pranit Jalan home"><svg width="30" height="26" viewBox="0 0 30 26" fill="currentColor"><path d="M0 10h5V5h5V0h10v5h5v5h5v6h-5v5h-5v5H10v-5H5v-5H0z"/><path fill="var(--paper)" d="M9 10h4v6H9zm8 0h4v6h-4z"/></svg> PJ</a>
-<a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+<a href="#work">Projects</a><a href="#play">Playground</a><a href="#contact">Contact</a>
 <button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
 </nav></header>
 <main class="wrap">
 <section class="hero">
 <div>
-<div class="label"><i></i> Developer &amp; maker</div>
+<div class="label"><i></i> @PranitJalan</div>
 <h1>Pranit Jalan<span>.</span></h1>
-<p>I build simple tools and playful experiments for the web. I like clean code, pixel art, and making things you can click.</p>
+<p id="bio">Here’s what I’ve been building on GitHub, plus a few small demos you can try in the browser.</p>
 <div class="actions"><a class="primary" href="#work">View projects <b>↓</b></a><a class="secondary" href="https://github.com/PranitJalan"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.23-1.61-1.23-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.42-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a></div>
 </div>
 <canvas id="hero" width="112" height="86" role="img" aria-label="Pixel art of a black cat lounging on a smiling retro computer beside a plant"></canvas>
 </section>
 <section id="work">
 <div class="heading"><h2>Projects<span>.</span></h2>
+<a href="https://github.com/PranitJalan?tab=repositories">All repositories ↗</a></div>
+<div id="languages" class="filters" aria-label="Filter by primary language"></div>
+<div id="repos" aria-live="polite">
+<a href="https://github.com/PranitJalan/codex-tst"><strong>codex-tst</strong><small>This portfolio and its browser demos</small></a>
+</div>
+</section>
+<section id="play">
+<div class="heading"><h2>Playground<span>.</span></h2>
 <div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Tools</button><button aria-pressed="false">Experiments</button></div></div>
 <div class="cards">
 <button class="card" data-category="Tools"><canvas width="600" height="340" id="rings"></canvas><strong>Focus Loop</strong><small>25-minute focus timer</small></button>
@@ -33,7 +41,6 @@
 <button class="card" data-category="Experiments"><canvas width="600" height="340" id="hills"></canvas><strong>Terrain</strong><small>Procedural landscape generator</small></button>
 </div>
 </section>
-<section id="about" class="row"><h2>About<span>.</span></h2><div><p>My favorite way to learn is to build something small. Here, that means a timer for deep work, a tiny drawing tool, and an experiment in drawing mountains with math.</p><div class="tags">HTML &nbsp; / &nbsp; CSS &nbsp; / &nbsp; JavaScript &nbsp; / &nbsp; Canvas</div></div></section>
 <section id="contact" class="row"><h2>Contact<span>.</span></h2><div><p>Have an idea or feedback about this site?</p><a class="primary" href="https://github.com/PranitJalan/codex-tst/issues/new">Open a GitHub issue ↗</a></div></section>
 <footer>© 2026 Pranit Jalan <a href="#top">Back to top ↑</a></footer>
 </main>
