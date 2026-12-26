@@ -11,8 +11,8 @@ nav,.brand,.actions,.actions a,.primary,.heading,.filters,footer,.label{display:
 nav{height:82px;gap:36px;font-size:15px;font-weight:600}
 .brand{margin-right:auto;font:bold 25px monospace;gap:9px;letter-spacing:-2px}
 .brand svg,span{color:var(--accent)}
-#theme,#close{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:39px;height:39px}
-nav a:hover,footer a:hover,#theme:hover,.card:hover strong{color:var(--accent)}
+#theme{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:39px;height:39px}
+nav a:hover,footer a:hover,#theme:hover{color:var(--accent)}
 section{padding:60px 0}
 .hero{display:grid;grid-template-columns:58% 42%;align-items:center;padding:70px 0 76px}
 .label,.tags,footer{font:14px monospace}
@@ -22,7 +22,7 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(52px,7.55vw,96px);letter-spacing:-.078em;line-height:1.08;margin:19px 0}
 p{color:var(--muted);font-size:20px;line-height:1.55;max-width:490px;letter-spacing:-.35px}
 .actions{gap:14px;margin-top:32px}
-.actions a,.primary,dialog button:not(#close){border:1px solid var(--ink);border-radius:8px;padding:0 21px;height:49px;font-size:15px;font-weight:bold;gap:10px;width:fit-content}
+.actions a,.primary{border:1px solid var(--ink);border-radius:8px;padding:0 21px;height:49px;font-size:15px;font-weight:bold;gap:10px;width:fit-content}
 .primary,.filters [aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .actions a:hover,.primary:hover,dialog button:hover{background:var(--accent);color:var(--paper);border-color:var(--accent)}
 b{font-size:21px}
@@ -33,23 +33,12 @@ h2{font-size:42px;letter-spacing:-.065em}
 .filters button{padding:9px 16px;border-radius:22px;font-size:14px;font-weight:500}
 .filters button:hover{outline:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
-.card{text-align:left}
-.card canvas,dialog canvas{display:block;width:100%;border-radius:13px;margin-bottom:18px;transition:transform .2s}
-.card:hover canvas{transform:translateY(-5px)}
 strong{display:block;font-size:23px;letter-spacing:-1px}
 strong:after{content:'↗';float:right}
 small{display:block;font-size:16px;color:var(--muted);margin-top:7px}
 .row{display:grid;grid-template-columns:40% auto;gap:24px}
 .row p{max-width:610px;margin-bottom:22px}
 footer{padding:32px 0}
-dialog{color:inherit;background:var(--paper);width:min(92%,500px);padding:25px;border:none;border-radius:16px;text-align:center}
-dialog::backdrop{background:#12121299}
-dialog .heading{margin-bottom:24px}
-dialog h2{font-size:32px}
-#close{font-size:26px}
-output{display:block;font: bold 64px monospace;margin:30px auto}
-#paint canvas{image-rendering:pixelated;touch-action:none;cursor:crosshair;background-color:white;background-image:linear-gradient(#ddd 1px,transparent 1px),linear-gradient(90deg,#ddd 1px,transparent 1px);background-size:6.25% 6.25%;border:1px solid #ddd;border-radius:0}
-input{vertical-align:middle}
 @media(max-width:800px){
 nav{gap:16px;font-size:14px;height:68px}
 .hero{grid-template-columns:1fr;padding:48px 0 26px}
@@ -58,11 +47,10 @@ h1{font-size:clamp(45px,13vw,76px)}
 p{font-size:18px}
 .cards,.row{grid-template-columns:1fr;gap:32px}
 section{padding:40px 0}
-#play .heading{flex-direction:column;align-items:start;gap:18px}
-.actions a,dialog button:not(#close){padding:0 14px}
+.actions a{padding:0 14px}
 }
 @media(max-width:440px){.brand{font-size:0;gap:0}nav{gap:12px}.wrap{width:90%}.actions{gap:8px}.actions a{font-size:14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 #repos{margin-top:24px;border-top:1px solid var(--line)}
 #repos a{display:block;padding:24px 8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -74,3 +62,23 @@ section{padding:40px 0}
 #work .heading a{font-size:14px;font-weight:bold}
 #bio{overflow-wrap:anywhere}
 @media(max-width:390px){h2{font-size:34px}}
+h3{margin:0 0 10px;font-size:26px;letter-spacing:-1px}
+.links{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:15px;font-weight:bold;color:var(--accent)}
+.links a:hover,.heading a:hover,details>a:hover{text-decoration:underline;text-underline-offset:4px}
+.feature{margin-top:28px;background:#103797;color:white;border-radius:16px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}
+.feature .label{color:#bedaff;font-size:12px}
+.feature h3{font-size:38px;letter-spacing:-2px;margin-top:15px}
+.feature p{color:#edf5ff;font-size:18px}
+.feature .links{margin-top:24px;color:white}
+.feature svg{position:absolute;right:5%;width:35%;top:50%;transform:translateY(-50%)}
+.cards{row-gap:42px}
+.cards article{display:flex;flex-direction:column;min-width:0}
+.cards img,.riposte{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:20px}
+.riposte{display:grid;place-items:center;background:linear-gradient(135deg,#081328 48%,#548aff 49%,#fff 50%,#103797 51%,#081328 70%);color:white;font:italic bold 33px Georgia;letter-spacing:4px;text-shadow:0 2px 6px #081328}
+.cards p{font-size:17px;flex:1;margin-bottom:18px}
+details{padding:28px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:19px;font-weight:bold}
+details>a{display:inline-block;color:var(--accent);margin-top:22px}
+@media(max-width:1020px){.feature svg{display:none}.row{grid-template-columns:35% auto}.row h2{font-size:34px}}
+@media(max-width:800px){.row{grid-template-columns:1fr}.cards p{max-width:none}.label{font-size:12px;letter-spacing:1px}}
+@media(max-width:410px){nav{gap:10px;font-size:13px}.actions a{padding:0 10px;gap:6px}.heading a{max-width:130px;text-align:right}}

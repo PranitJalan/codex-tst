@@ -3,50 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pranit Jalan — Portfolio</title>
-<meta name="description" content="Personal portfolio of Pranit Jalan. Browse public GitHub repositories and try interactive web demos.">
+<title>Pranit Jalan — Games & AI</title>
+<meta name="description" content="Personal portfolio of Pranit Jalan. Play my Godot games and explore my machine learning and web projects.">
 <link rel="stylesheet" href="style.css">
 <script defer src="script.js"></script>
 </head>
 <body id="top">
 <header><nav class="wrap">
 <a class="brand" href="#top" aria-label="Pranit Jalan home"><svg width="30" height="26" viewBox="0 0 30 26" fill="currentColor"><path d="M0 10h5V5h5V0h10v5h5v5h5v6h-5v5h-5v5H10v-5H5v-5H0z"/><path fill="var(--paper)" d="M9 10h4v6H9zm8 0h4v6h-4z"/></svg> PJ</a>
-<a href="#work">Projects</a><a href="#play">Playground</a><a href="#contact">Contact</a>
+<a href="#work">Games</a><a href="#ml">ML</a><a href="#web">Web</a><a href="#contact">Contact</a>
 <button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
 </nav></header>
 <main class="wrap">
 <section class="hero">
 <div>
-<div class="label"><i></i> @PranitJalan</div>
+<div class="label"><i></i> Game developer &amp; AI enthusiast</div>
 <h1>Pranit Jalan<span>.</span></h1>
-<p id="bio">Here’s what I’ve been building on GitHub, plus a few small demos you can try in the browser.</p>
-<div class="actions"><a class="primary" href="#work">View projects <b>↓</b></a><a class="secondary" href="https://github.com/PranitJalan"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.23-1.61-1.23-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.42-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a></div>
+<p id="bio">I make games in Godot. For Dodge Guy, I built a neural network from scratch in GDScript so you could play against it.</p>
+<div class="actions"><a class="primary" href="#work">Explore games <b>↓</b></a><a class="secondary" href="https://github.com/PranitJalan"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a11 11 0 0 0-3.5 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.23-1.61-1.23-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.42-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a></div>
 </div>
 <canvas id="hero" width="112" height="86" role="img" aria-label="Pixel art of a black cat lounging on a smiling retro computer beside a plant"></canvas>
 </section>
 <section id="work">
-<div class="heading"><h2>Projects<span>.</span></h2>
-<a href="https://github.com/PranitJalan?tab=repositories">All repositories ↗</a></div>
+<div class="heading"><h2>Games<span>.</span></h2><a href="https://salprokite.itch.io">SalproKite on itch.io ↗</a></div>
+<article class="feature">
+<svg viewBox="0 0 270 188" aria-hidden="true">
+<path stroke="#689aff" fill="none" d="M22 46L135 14M22 46L135 54M22 46L135 94M22 46L135 134M22 46L135 174M22 94L135 14M22 94L135 54M22 94L135 94M22 94L135 134M22 94L135 174M22 142L135 14M22 142L135 54M22 142L135 94M22 142L135 134M22 142L135 174M135 14L248 60M135 14L248 128M135 54L248 60M135 54L248 128M135 94L248 60M135 94L248 128M135 134L248 60M135 134L248 128M135 174L248 60M135 174L248 128"/>
+<circle cx="22" cy="46" r="8" fill="#e6f4ff"/><circle cx="22" cy="94" r="8" fill="#e6f4ff"/><circle cx="22" cy="142" r="8" fill="#e6f4ff"/><circle cx="135" cy="14" r="8" fill="#e6f4ff"/><circle cx="135" cy="54" r="8" fill="#e6f4ff"/><circle cx="135" cy="94" r="8" fill="#e6f4ff"/><circle cx="135" cy="134" r="8" fill="#e6f4ff"/><circle cx="135" cy="174" r="8" fill="#e6f4ff"/><circle cx="248" cy="60" r="8" fill="#e6f4ff"/><circle cx="248" cy="128" r="8" fill="#e6f4ff"/>
+</svg>
+<div class="label">Featured / Godot + AI</div>
+<h3>Dodge Guy</h3>
+<p>The world scrolls left. You and my AI have to keep moving. Getting ahead won’t win you the game. You have to outlast it.</p>
+<div class="links"><a href="https://salprokite.itch.io/dodge-guy">Play on itch.io ↗</a><a href="https://github.com/PranitJalan/ai">Source ↗</a><a href="https://github.com/PranitJalan/ai/blob/main/Game/Neural%20Network/Neural_Network_Class.gd">Neural network code ↗</a></div>
+</article>
+<div class="cards">
+<article>
+<img loading="lazy" src="images/suntown.png" alt="SunTown gameplay">
+<h3>SunTown</h3>
+<p>Slide down walls and jump between them to get through a platforming level I built in a day.</p>
+<div class="links"><a href="https://salprokite.itch.io/suntown">Play ↗</a><a href="https://github.com/PranitJalan/SunTown">Source ↗</a></div>
+</article>
+<article>
+<img loading="lazy" src="images/potion-hunt.png" alt="Potion Hunt gameplay">
+<h3>Potion Hunt</h3>
+<p>Collect potions or buy them in the shop. I spent most of my time on the interface, from the potion counter to the menus.</p>
+<div class="links"><a href="https://salprokite.itch.io/potionhunt">Play ↗</a><a href="https://github.com/PranitJalan/TreasureHunt">Source ↗</a></div>
+</article>
+<article>
+<img loading="lazy" src="images/pie-warrior.png" alt="Pie Warrior gameplay">
+<h3>Pie Warrior</h3>
+<p>I love pies and hate fruit. So I made a game where you have to collect fruit and dodge thieves to bake a pie.</p>
+<div class="links"><a href="https://salprokite.itch.io/pie-warrior">Play ↗</a><a href="https://github.com/PranitJalan/Apple-Rush">Source ↗</a></div>
+</article>
+<article>
+<img loading="lazy" src="images/mr-doctor.png" alt="Mr. Doctor gameplay">
+<h3>Mr. Doctor</h3>
+<p>With limited vision, find runes and cures on the way to the doctor. Your choices change the ending.</p>
+<div class="links"><a href="https://salprokite.itch.io/mr-doctor">Play ↗</a><a href="https://github.com/PranitJalan/Dark">Source ↗</a></div>
+</article>
+<article>
+<img loading="lazy" src="images/pirate-attack.png" alt="PirateAttack gameplay">
+<h3>PirateAttack</h3>
+<p>Dodge flying spikes and reach the last tree. The tricky part for me was getting the jump, fall and damage animations to work together.</p>
+<div class="links"><a href="https://salprokite.itch.io/pirateattack">Play ↗</a><a href="https://github.com/PranitJalan/PirateAttack">Source ↗</a></div>
+</article>
+<article>
+<div class="riposte" aria-hidden="true">RIPOSTE</div>
+<h3>Riposte</h3>
+<p>Fight up close with a katana or time your shield to send bullets back. I built this with Swastik and Avijnat.</p>
+<div class="links"><a href="https://github.com/PranitJalan/haven-">Source ↗</a></div>
+</article>
+</div>
+</section>
+<section id="ml" class="row"><h2>Machine learning<span>.</span></h2>
+<div><h3>Haggle</h3>
+<p>I started with an XGBoost model in a Jupyter notebook. In the second version, I used Ridge regression to combine predictions from CatBoost, LightGBM and another Ridge model.</p>
+<div class="links"><a href="https://github.com/PranitJalan/Haggle">View project ↗</a><a href="https://github.com/PranitJalan/Haggle/blob/main/predict.py">Read predict.py ↗</a></div></div>
+</section>
+<section id="web" class="row"><h2>Web development<span>.</span></h2>
+<div><p>This portfolio is my main web project. It uses HTML, CSS and JavaScript, with a pixel art computer drawn on a canvas. I’ve also been trying out basic HTML in a couple of smaller repos.</p>
+<div class="links"><a href="https://github.com/PranitJalan/codex-tst">Portfolio ↗</a><a href="https://github.com/PranitJalan/drawer">drawer ↗</a><a href="https://github.com/PranitJalan/html">html ↗</a></div></div></section>
+<details><summary>Browse GitHub repositories</summary>
 <div id="languages" class="filters" aria-label="Filter by primary language"></div>
 <div id="repos" aria-live="polite">
-<a href="https://github.com/PranitJalan/codex-tst"><strong>codex-tst</strong><small>This portfolio and its browser demos</small></a>
+<a href="https://github.com/PranitJalan/codex-tst"><strong>codex-tst</strong><small>This portfolio</small></a>
 </div>
-</section>
-<section id="play">
-<div class="heading"><h2>Playground<span>.</span></h2>
-<div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Tools</button><button aria-pressed="false">Experiments</button></div></div>
-<div class="cards">
-<button class="card" data-category="Tools"><canvas width="600" height="340" id="rings"></canvas><strong>Focus Loop</strong><small>25-minute focus timer</small></button>
-<button class="card" data-category="Tools"><canvas width="600" height="340" id="alien"></canvas><strong>Pixel Pad</strong><small>Pixel art editor</small></button>
-<button class="card" data-category="Experiments"><canvas width="600" height="340" id="hills"></canvas><strong>Terrain</strong><small>Procedural landscape generator</small></button>
-</div>
-</section>
+
+<a href="https://github.com/PranitJalan?tab=repositories">All repositories ↗</a>
+</details>
 <section id="contact" class="row"><h2>Contact<span>.</span></h2><div><p>Have an idea or feedback about this site?</p><a class="primary" href="https://github.com/PranitJalan/codex-tst/issues/new">Open a GitHub issue ↗</a></div></section>
 <footer>© 2026 Pranit Jalan <a href="#top">Back to top ↑</a></footer>
 </main>
-<dialog><div class="heading"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div>
-<div id="timer" hidden><output>25:00</output><button id="start">Start</button> <button id="reset">Reset</button></div>
-<div id="paint" hidden><canvas width="16" height="16" aria-label="Draw on the pixel grid"></canvas><input type="color" value="#161614" aria-label="Brush color"> <button id="clear">Clear</button> <button id="save">Save PNG</button></div>
-<div id="landscape" hidden><canvas width="600" height="340"></canvas><button id="generate">New landscape</button> <button id="download">Save PNG</button></div>
-</dialog>
 </body></html>
