@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog — Pranit Jalan</title>
+<meta name="description" content="Development notes on games, AI and the web.">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body id="top" class="page-blog">
+<header><nav class="wrap">
+<a class="brand" href="index.html" aria-label="Pranit Jalan home"><svg width="40" height="34" viewBox="0 0 40 34" fill="currentColor" aria-hidden="true"><path d="m25 0-3 13 17-6-13 12 8 7-13-2-8 10 2-12L0 25l13-10-6-6 11 2Z"/></svg>PJ</a>
+<a href="index.html">Home</a>
+<a href="games.html">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="blog.html" aria-current="page">Blog</a>
+<button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+</nav></header>
+<main class="wrap">
+<section class="journal">
+<div class="label"><i></i> Development notes</div>
+<h1>Blog<span>.</span></h1>
+<details class="panel"><summary><small>Godot / Dodge Guy</small>What counts as winning against an AI?</summary>
+<div><p>In Dodge Guy, you can be ahead of the AI and still lose. The level scrolls left whether you move or stay still, and the winner is whoever survives longer.</p>
+<p>I wrote the neural network in GDScript. The interesting part for me was separating the brain from the player. I can copy a network, change some weights and try it again in the same level.</p>
+<a href="games.html#dodge">Try Dodge Guy →</a></div></details>
+<details class="panel"><summary><small>Web / Canvas</small>Drawing a desktop in 112 × 86 pixels</summary>
+<div><p>The computer on my web projects page starts with a tiny canvas. A rectangle 33 pixels wide and 23 pixels tall gives the monitor its blue screen. A few more rectangles give it eyes and a smile.</p>
+<p>Scaling up a small canvas can blur the edges. The CSS rule <code>image-rendering: pixelated</code> keeps those little rectangles crisp when the drawing fills a much larger space.</p>
+<a href="web.html">See the desktop →</a></div></details>
+</section>
+<footer>© 2026 Pranit Jalan <a href="#top">Back to top ↑</a></footer>
+</main>
+</body></html>

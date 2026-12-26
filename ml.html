@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine learning — Pranit Jalan</title>
+<meta name="description" content="How I combined predictions from three machine learning models in Haggle.">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body id="top" class="page-ml">
+<header><nav class="wrap">
+<a class="brand" href="index.html" aria-label="Pranit Jalan home"><svg width="40" height="34" viewBox="0 0 40 34" fill="currentColor" aria-hidden="true"><path d="m25 0-3 13 17-6-13 12 8 7-13-2-8 10 2-12L0 25l13-10-6-6 11 2Z"/></svg>PJ</a>
+<a href="index.html">Home</a>
+<a href="games.html" aria-current="page">Projects</a>
+<a href="contact.html">Contact</a>
+<a href="blog.html">Blog</a>
+<button id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+</nav></header>
+<main class="wrap projects">
+<div class="project-head"><h1>Projects<span>.</span></h1>
+<nav class="subtabs" aria-label="Project categories">
+<a href="games.html">Games</a>
+<a href="ml.html" aria-current="page">ML</a>
+<a href="web.html">Web</a>
+<a href="hardware.html">Hardware</a>
+</nav></div>
+<article class="study panel">
+<div class="label"><i></i> Machine learning / Python</div>
+<h2>Haggle</h2>
+<p>I started with a single XGBoost model in a Jupyter notebook. For the second version, I wanted to see what would happen if I combined several models’ predictions.</p>
+<figure>
+<figcaption>Version 2 · How the prediction is made</figcaption>
+<div class="flow"><div><b>CatBoost</b><b>LightGBM</b><b>Ridge</b></div><span>→</span><b>Ridge regression</b><span>→</span><b>Final prediction</b></div>
+</figure>
+<p>Each model makes its own prediction. A second Ridge model learns how much weight to give each one.</p>
+<div class="links"><a href="https://github.com/PranitJalan/Haggle">View Haggle ↗</a><a href="https://github.com/PranitJalan/Haggle/blob/main/predict.py">Read predict.py ↗</a></div>
+</article>
+<article class="panel row"><div><h2>Dodge Guy AI</h2><img class="ml-art" src="images/dodge.svg" alt=""></div><div><p>For Dodge Guy, I wrote the neural network in GDScript. I can copy a network, mutate its weights and test how long the new player survives.</p><div class="links"><a href="games.html#dodge">See Dodge Guy →</a></div></div></article>
+<footer>© 2026 Pranit Jalan <a href="#top">Back to top ↑</a></footer>
+</main>
+</body></html>

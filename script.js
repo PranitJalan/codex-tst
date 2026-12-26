@@ -65,7 +65,7 @@ function desktop(){
     if(s>3) rect(x-1,y-1,4,4,blue)
   }
 }
-desktop()
+if ($('#hero')) desktop()
 
 const account = 'PranitJalan'
 async function github(path) {
@@ -83,7 +83,7 @@ function element(tag, text) {
 }
 
 function showProjects(data) {
-  const repos = data.filter(repo => !repo.fork && !repo.archived && !repo.private &&
+  const repos = data.filter(repo => repo.name.toLowerCase() !== 'haven-' && !repo.fork && !repo.archived && !repo.private &&
     repo.name.toLowerCase() !== account.toLowerCase())
   if (!repos.length) return
   const languages = [...new Set(repos.map(repo => repo.language).filter(Boolean))]
@@ -119,5 +119,5 @@ function showProjects(data) {
   render(null)
 }
 
-github('/repos?type=owner&sort=pushed&direction=desc&per_page=100')
+if ($('#repos')) github('/repos?type=owner&sort=pushed&direction=desc&per_page=100')
   .then(showProjects).catch(() => {})
